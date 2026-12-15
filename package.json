@@ -10,7 +10,7 @@
     },
     "./viewer.js": "./dist/viewer.js"
   },
-  "files": ["dist/", "docs/screenshots/*.png", "examples/demo.md", "SYNTAX.md", "THIRD_PARTY.md"],
+  "files": ["dist/", "docs/screenshots/*.png", "examples/demo.md", "examples/opera-game.md", "SYNTAX.md", "THIRD_PARTY.md"],
   "engines": {
     "node": ">=22.12.0"
   },

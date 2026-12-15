@@ -2,8 +2,11 @@
 
 Write chess notes and annotated games in ordinary Markdown. Rookmargin adds figurine notation, PGN variations, board diagrams, and opening tables. Use it as an ESM markdown-it plugin or export HTML and PDF from the CLI. HTML bundles Rookmargin’s styles, pieces, and playback; linked Markdown assets such as images are not embedded.
 
+- [Play through Morphy’s Opera Game](https://foolnotion.github.io/rookmargin/): an annotated game with playable variations. [Markdown source](examples/opera-game.md).
+- [Feature demo](https://foolnotion.github.io/rookmargin/features.html): opening tables, theory tables, diagrams, and more. [Markdown source](examples/demo.md).
 - [Syntax reference](SYNTAX.md): inline notation, PGN annotations, diagrams, and opening tables.
-- [Demo source](examples/demo.md): a complete annotated game and examples of each block type.
+
+The live demos are built from `main` and may be newer than the latest release.
 
 ![Opera Game playback board with a variation move selected and its squares highlighted](docs/screenshots/game-playback.png)
 

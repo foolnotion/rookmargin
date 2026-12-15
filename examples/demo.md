@@ -1,5 +1,7 @@
 # Chess Markdown demo
 
+[Play the annotated Opera Game](https://foolnotion.github.io/rookmargin/) · [View Markdown source](https://github.com/foolnotion/rookmargin/blob/main/examples/demo.md)
+
 Ordinary **Markdown** works as usual, plus chess. Inline moves: {{1.e4 e5 2.Nf3 Nc6 3.Bb5}} is the Ruy Lopez, and
 {{1.e4 c5}} is the Sicilian. Annotations: {{12.Nxf7!!}} brilliant, {{9.Bxh7+!}} good, {{14.Qh5!?}} interesting,
 {{6...h6?!}} dubious, {{21.Rd1?}} mistake, {{30.Kg2??}} blunder. Evaluations: {{+/=}} {{=}} {{-/+}} {{+-}}.
