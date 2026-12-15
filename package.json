@@ -1,0 +1,45 @@
+{
+  "name": "rookmargin",
+  "version": "0.1.0",
+  "description": "A markdown-it plugin and CLI for chess notation, diagrams, and playable HTML or PDF output.",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./viewer.js": "./dist/viewer.js"
+  },
+  "files": ["dist/", "examples/demo.md", "SYNTAX.md", "THIRD_PARTY.md"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "demo": "npm run build && node dist/cli.js examples/demo.md -o examples/demo.html",
+    "build": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p . && esbuild src/viewer.ts --bundle --minify --format=iife --outfile=dist/viewer.js",
+    "prepack": "npm run build",
+    "test:package": "node scripts/test-package.mjs"
+  },
+  "keywords": ["chess", "markdown", "markdown-it", "markdown-it-plugin", "pgn", "fen"],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "markdown-it": "^15.1.0"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^26.1.0"
+  },
+  "bin": {
+    "rookmargin": "dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "puppeteer-core": "^26.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "types": "dist/index.d.ts"
+}
