@@ -18,11 +18,12 @@ try {
   const [pack] = JSON.parse(run([npm, 'pack', '--json', '--pack-destination', consumer], root));
   const files = new Set(pack.files.map(file => file.path));
   for (const file of ['package.json', 'LICENSE', 'README.md', 'SYNTAX.md', 'THIRD_PARTY.md', 'examples/demo.md',
-    'dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'dist/preview.js', 'dist/viewer.js']) {
+    'dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'dist/preview.js', 'dist/viewer.js',
+    'docs/screenshots/game-playback.png', 'docs/screenshots/grouped-opening.png', 'docs/screenshots/theory-table.png']) {
     assert(files.has(file), `Tarball is missing ${file}`);
   }
   for (const file of files) {
-    assert(/^(?:dist\/[^/]+\.(?:js|d\.ts)|examples\/demo\.md|package\.json|LICENSE|README\.md|SYNTAX\.md|THIRD_PARTY\.md)$/.test(file),
+    assert(/^(?:dist\/[^/]+\.(?:js|d\.ts)|docs\/screenshots\/[^/]+\.png|examples\/demo\.md|package\.json|LICENSE|README\.md|SYNTAX\.md|THIRD_PARTY\.md)$/.test(file),
       `Unexpected file in tarball: ${file}`);
   }
 

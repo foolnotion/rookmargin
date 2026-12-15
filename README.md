@@ -7,6 +7,10 @@ Write chess notes and annotated games in ordinary Markdown. Rookmargin adds figu
 - [Compact opening tables](SYNTAX.md#compact-opening-tables) — show shared moves once and compare continuations
 - [Theory tables](SYNTAX.md#theory-tables) — learn an opening decision from a marked board, short lines, and the plan behind each move
 
+![Opera Game playback board with a variation move selected and its squares highlighted](docs/screenshots/game-playback.png)
+
+[The Opera Game demo](examples/demo.md#a-full-game-with-variations), with `3...exd4` selected in a variation.
+
 ## Quick start
 
 Use Node.js 22.12.0 or later. Once published, install with `npm install rookmargin`. To try an unreleased build, [pack it locally](#development-and-license) and install the resulting `.tgz` with `npm install /path/to/rookmargin-0.1.0.tgz`.
@@ -49,6 +53,16 @@ The Ruy Lopez begins {{1.e4 e5 2.Nf3 Nc6 3.Bb5}}.
 ````
 
 Use `{{…}}` when you just need formatted notation. Use a `pgn` fence to validate moves, show variations, or enable playback. Use a `fen` fence when you want a position diagram without replaying a game. The [syntax reference](SYNTAX.md) lists the supported options and their defaults.
+
+## Opening study examples
+
+**[Grouped opening table](examples/demo.md#grouped-opening-table).** Compare deep Sicilian lines without repeating their shared moves. Branch `1.1` shows the Poisoned Pawn continuation within the Najdorf.
+
+![Grouped Sicilian table showing shared moves and nested Najdorf and Dragon continuations](docs/screenshots/grouped-opening.png)
+
+**[Theory table](examples/demo.md#theory-table).** Study one position at a time. The letters on the Najdorf board match the three plans below it; expand **Why?** to read the idea behind each move.
+
+![Najdorf board with three lettered bishop destinations and the first plan’s Why note expanded](docs/screenshots/theory-table.png)
 
 ## Use it in JavaScript
 
