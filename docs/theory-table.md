@@ -1,4 +1,4 @@
-# Theory tables — design for review
+# Theory tables: design note
 
 A theory table teaches **one opening decision**: show the position, give each option a memorable plan, and pair that plan with a short line and an explanation. It complements the existing `opening` layouts, which are better suited to looking up and comparing deep lines. Use a separate theory table for a later decision.
 

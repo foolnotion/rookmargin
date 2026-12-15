@@ -6,7 +6,7 @@
 //   --arrow-opacity --arrow-width
 //   --tip-bg --tip-fg --tip-dot          tooltip box / text / badge colours
 import { esc } from './notation.js';
-import { DEJAVU, pieceId, type PieceKey, type PieceSet } from './pieces.js';
+import { burnettDefs, burnettId, pieceDefs, pieceId, type BoardPiece, type PieceKey, type PieceSet } from './pieces.js';
 
 const PALETTE: Record<string, string> = { G: '#15781b', R: '#bb2020', B: '#1a4fb0', Y: '#e0a000' };
 const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)$/;
@@ -118,7 +118,6 @@ export function renderBoard(fen: string, opts: BoardOptions = {}): string {
     label, theme, light, dark, pieces, sprite = false,
   } = opts;
   const board = parseFen(fen);
-  const set = pieces || DEJAVU;
   const S = 40;
   const M = coords ? 14 : 2;
   const W = 8 * S + 2 * M;
@@ -156,26 +155,25 @@ export function renderBoard(fen: string, opts: BoardOptions = {}): string {
     }
   }
 
-  const SC = 0.037; // 1000-unit em -> ~37px
-  const used = new Set<PieceKey>();
+  const customUsed = pieces ? new Set<PieceKey>() : undefined;
+  const builtinUsed = !pieces && !sprite ? new Set<BoardPiece>() : undefined;
   for (let i = 0; i < 8; i++)
     for (let j = 0; j < 8; j++) {
-      const p = board[i][j];
+      const p = board[i][j] as BoardPiece | null;
       if (!p) continue;
-      const key = p.toLowerCase() as PieceKey;
-      used.add(key);
-      const isWhite = p === p.toUpperCase();
       const [cx, cy] = centre(String.fromCharCode(97 + j) + (8 - i));
-      const style = isWhite
-        ? `fill="#ffffff" stroke="#1a1a1a" stroke-width="${(1.4 / SC).toFixed(0)}"`
-        : `fill="#1a1a1a" stroke="#f5f5f5" stroke-width="${(0.5 / SC).toFixed(0)}"`;
-      svg += `<use class="piece" href="#${pieceId(set.name, 's', key)}" transform="translate(${cx} ${cy + 13}) scale(${SC})" ${style} paint-order="stroke"/>`;
+      if (pieces) {
+        const key = p.toLowerCase() as PieceKey;
+        customUsed?.add(key);
+        const style = p !== key ? 'fill="#fff" stroke="#1a1a1a" stroke-width="38"' : 'fill="#1a1a1a" stroke="#f5f5f5" stroke-width="14"';
+        svg += `<use class="piece" href="#${pieceId(pieces.name, 's', key)}" transform="translate(${cx} ${cy + 13}) scale(.037)" ${style} paint-order="stroke"/>`;
+      } else {
+        builtinUsed?.add(p);
+        svg += `<use class="piece" href="#${burnettId(p)}" transform="translate(${cx - S / 2} ${cy - S / 2}) scale(${S / 45})"/>`;
+      }
     }
-  // Self-contained SVG (or custom piece set): inline only the shapes this position uses.
-  const defs =
-    sprite && !pieces
-      ? ''
-      : `<defs>${[...used].map((k) => `<path id="${pieceId(set.name, 's', k)}" d="${set.solid[k]}"/>`).join('')}</defs>`;
+  // A standalone board embeds only the shapes this position uses.
+  const defs = pieces ? `<defs>${pieceDefs(pieces, customUsed)}</defs>` : builtinUsed ? `<defs>${burnettDefs(builtinUsed)}</defs>` : '';
 
   for (const a of arrows) {
     if (!a.from || !a.to) throw new Error('arrow needs two squares, e.g. Ge2e4');

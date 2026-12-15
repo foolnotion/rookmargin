@@ -1,11 +1,9 @@
-# Rookmargin — Markdown for chess
+# Rookmargin: Markdown for chess
 
 Write chess notes and annotated games in ordinary Markdown. Rookmargin adds figurine notation, PGN variations, board diagrams, and opening tables. Use it as an ESM markdown-it plugin or export HTML and PDF from the CLI. HTML bundles Rookmargin’s styles, pieces, and playback; linked Markdown assets such as images are not embedded.
 
-- [Syntax reference](SYNTAX.md) — inline notation, PGN annotations, diagrams, and opening tables
-- [Demo source](examples/demo.md) — a complete annotated game and examples of each block type
-- [Compact opening tables](SYNTAX.md#compact-opening-tables) — show shared moves once and compare continuations
-- [Theory tables](SYNTAX.md#theory-tables) — learn an opening decision from a marked board, short lines, and the plan behind each move
+- [Syntax reference](SYNTAX.md): inline notation, PGN annotations, diagrams, and opening tables.
+- [Demo source](examples/demo.md): a complete annotated game and examples of each block type.
 
 ![Opera Game playback board with a variation move selected and its squares highlighted](docs/screenshots/game-playback.png)
 
@@ -13,7 +11,11 @@ Write chess notes and annotated games in ordinary Markdown. Rookmargin adds figu
 
 ## Quick start
 
-Use Node.js 22.12.0 or later. Once published, install with `npm install rookmargin`. To try an unreleased build, [pack it locally](#development-and-license) and install the resulting `.tgz` with `npm install /path/to/rookmargin-0.1.0.tgz`.
+Use Node.js 22.12.0 or later. Download a `.tgz` from [GitHub Releases](https://github.com/foolnotion/rookmargin/releases) when available, or [pack a local build](#development-and-license). Install the tarball in the directory where you plan to use Rookmargin:
+
+```sh
+npm install /path/to/rookmargin-0.1.0.tgz
+```
 
 ```sh
 npx rookmargin notes.md -o notes.html
@@ -77,7 +79,7 @@ const html = renderFragment('The Ruy Lopez begins {{1.e4 e5 2.Nf3 Nc6 3.Bb5}}.')
 - **Embed a fragment:** Add the exported `CSS` to your page. `renderFragment` returns the rendered markup and, when needed, the SVG piece sprite.
 - **Use your markdown-it instance:** Import the named export `rookmargin` and call `md.use(rookmargin, { figurine: 'svg' })`. Use `'unicode'` for text figurines or `false` for SAN letters.
 - **Render a complete page:** Use `renderDocument(markdown)` to include the stylesheet. For playback, load the browser bundle from `rookmargin/viewer.js` on your page, or pass its text to `renderDocument` as `viewerScript`. In Node.js, read it with `readFileSync(new URL(import.meta.resolve('rookmargin/viewer.js')), 'utf8')` from `node:fs`.
-- **Render a standalone board:** `renderBoard(fen, { pieces: myPieceSet })` accepts custom monochrome SVG shapes, one per piece type.
+- **Render a standalone board:** `renderBoard(fen)` uses Cburnett pieces. Pass `{ pieces: myPieceSet }` to supply custom monochrome SVG shapes, one per piece type.
 
 Render trusted Markdown only. The built-in renderer allows raw HTML and does not sanitise output.
 
@@ -87,4 +89,4 @@ From a checkout, run `npm ci`, then `npm run demo` to build the project and rend
 
 To build a release tarball from a checkout, run `npm ci` and then `npm pack`. Packing builds the library, declarations, CLI, and viewer automatically. Run `npm run test:package` to verify the tarball in an isolated install before publishing.
 
-Rookmargin is [MIT-licensed](LICENSE). The default SVG piece outlines are derived from DejaVu Sans and have separate terms; see [THIRD_PARTY.md](THIRD_PARTY.md).
+Rookmargin is [MIT-licensed](LICENSE). Boards and inline SVG figurines use [Colin M. L. Burnett’s chess pieces](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) under the BSD 3-Clause license. See [THIRD_PARTY.md](THIRD_PARTY.md).

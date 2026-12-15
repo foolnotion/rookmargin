@@ -15,7 +15,7 @@ import {
   esc, sanHtml, numHtml, evalHtml, evalSymbol, EVAL_TOKEN_RE, nagToMoveGlyph, nagToEval, type FigurineMode, type MoveStyle,
 } from './notation.js';
 import { parseGame, playSan, renderGame, tokenize } from './pgn.js';
-import { DEJAVU, spriteHtml } from './pieces.js';
+import { spriteHtml } from './pieces.js';
 import { renderTheory } from './theory.js';
 
 const COLOR_RE = /^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)$/;
@@ -306,6 +306,6 @@ export default function rookmargin(md: MD, options: RookmarginOptions = {}): voi
   const render = md.renderer.render.bind(md.renderer);
   md.renderer.render = (tokens, opts, env) => {
     const html = render(tokens, opts, env);
-    return env?.rookmarginUsed ? html + spriteHtml(DEJAVU) : html;
+    return env?.rookmarginUsed ? html + spriteHtml() : html;
   };
 }

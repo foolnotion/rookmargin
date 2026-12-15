@@ -9,7 +9,7 @@ export type { BoardOptions, Mark, Tip } from './board.js';
 export { parseGame, renderGame } from './pgn.js';
 export type { Game, GameNode, GameRenderOptions, MoveNode } from './pgn.js';
 export type { FigurineMode, MoveStyle } from './notation.js';
-export { DEJAVU, spriteHtml } from './pieces.js';
+export { spriteHtml } from './pieces.js';
 export type { PieceSet, PieceKey } from './pieces.js';
 
 export function createRenderer(options: RookmarginOptions = {}): InstanceType<typeof MarkdownIt> {

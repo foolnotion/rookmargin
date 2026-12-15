@@ -1,5 +1,5 @@
 // Notation helpers: figurines, move glyphs (!, ?, !? ...), evaluation symbols.
-import { DEJAVU, pieceId, type PieceKey } from './pieces.js';
+import { burnettId, type PieceKey } from './pieces.js';
 
 export const esc = (s: unknown): string =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -49,8 +49,8 @@ export const evalHtml = (sym: string): string => `<span class="eval">${esc(sym)}
 function fig(p: string, mode: FigurineMode): string {
   if (mode === 'unicode') return `<span class="fig">${FIGURINE[p]}</span>`;
   // Inline SVG figurine: font-independent. The hidden letter keeps copy/paste and screen readers working.
-  const id = pieceId(DEJAVU.name, 'o', p.toLowerCase() as PieceKey);
-  return `<span class="fig"><svg viewBox="-470 -860 940 900" aria-hidden="true" focusable="false"><use href="#${id}"/></svg><span class="sr">${p}</span></span>`;
+  const id = burnettId(p as Uppercase<PieceKey>);
+  return `<span class="fig"><svg viewBox="3 3 39 39" aria-hidden="true" focusable="false"><use href="#${id}"/></svg><span class="sr">${p}</span></span>`;
 }
 
 /** Render one SAN move (optionally with trailing !/? glyphs) as HTML. */

@@ -30,7 +30,7 @@ Qe7 8. Nc3 c6 9. Bg5 {[%diagram][%cal Gg5f6,Rc4f7][%csl Yd7][%tip f7 The weak po
 fen: r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
 arrows: Ge1g1 Rb5c6
 highlight: Yd5
-caption: Berlin Defence — White to move
+caption: Berlin Defence (White to move)
 tip: e4 | Hover (or tap) squares for notes. This pawn controls d5 and f5.
 tip: Nf6 | Black's knight attacks the e4 pawn.
 tip: b5 | The bishop attacks the c6 knight, which is defended by the b7 and d7 pawns.
@@ -51,7 +51,7 @@ tip: e5 | Black's central pawn, currently attacked by the knight.
 ## Opening table
 
 ```opening
-title: Open Sicilian — main lines
+title: Main lines in the Open Sicilian
 boards: yes
 ECO | Opening | Moves | Eval
 B90 | Najdorf | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 | +/=
@@ -65,7 +65,7 @@ Print the shared moves once and compare each continuation with its evaluation.
 
 ```opening
 layout: compact
-title: Open Sicilian — Black's fifth move
+title: Open Sicilian, Black's fifth move
 B90 | Najdorf | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 | +/=
 B70 | Dragon | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 | =
 B80 | Scheveningen | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e6 6.Be3 Be7 7.f3 | +/=
@@ -77,12 +77,12 @@ The Najdorf and Dragon split on Black's fifth move. Within the Najdorf, two Pois
 
 ```opening
 layout: grouped
-title: Open Sicilian — deeper theory
-B97 | Poisoned Pawn — 10.e5 | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6 8.Qd2 Qxb2 9.Rb1 Qa3 10.e5 dxe5 11.fxe5 Nfd7 | ~
-B77 | Dragon — 9.Bc4 | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3 Ne5 12.h4 | +/=
-B97 | Poisoned Pawn — 10.f5 | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6 8.Qd2 Qxb2 9.Rb1 Qa3 10.f5 Nc6 11.fxe6 fxe6 | ~
-B99 | Najdorf — 7...Be7 | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Be7 8.Qf3 Qc7 9.O-O-O Nbd7 10.g4 b5 11.Bxf6 Nxf6 | +/=
-B76 | Dragon — 9.O-O-O | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O d5 10.exd5 Nxd5 11.Nxc6 bxc6 | =
+title: Deeper lines in the Open Sicilian
+B97 | Poisoned Pawn (10.e5) | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6 8.Qd2 Qxb2 9.Rb1 Qa3 10.e5 dxe5 11.fxe5 Nfd7 | ~
+B77 | Dragon (9.Bc4) | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3 Ne5 12.h4 | +/=
+B97 | Poisoned Pawn (10.f5) | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6 8.Qd2 Qxb2 9.Rb1 Qa3 10.f5 Nc6 11.fxe6 fxe6 | ~
+B99 | Najdorf (7...Be7) | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Be7 8.Qf3 Qc7 9.O-O-O Nbd7 10.g4 b5 11.Bxf6 Nxf6 | +/=
+B76 | Dragon (9.O-O-O) | 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O d5 10.exd5 Nxd5 11.Nxc6 bxc6 | =
 ```
 
 ## Theory table

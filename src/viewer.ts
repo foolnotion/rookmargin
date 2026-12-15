@@ -1,7 +1,7 @@
 // Optional browser script: turns every .game[data-rookmargin] into a playable viewer.
 // Plain DOM, no dependencies. Without it the page stays a readable static document.
 import { renderBoard } from './board.js';
-import { DEJAVU, spriteHtml } from './pieces.js';
+import { spriteHtml } from './pieces.js';
 
 const LAST = '#e0c030';
 
@@ -91,7 +91,7 @@ function setup(root: HTMLElement): void {
 function init(): void {
   const games = document.querySelectorAll<HTMLElement>('.game[data-rookmargin]');
   if (!games.length) return;
-  if (!document.getElementById('rookmargin-sprite')) document.body.insertAdjacentHTML('beforeend', spriteHtml(DEJAVU));
+  if (!document.getElementById('rookmargin-sprite')) document.body.insertAdjacentHTML('beforeend', spriteHtml());
   games.forEach(setup);
   document.addEventListener('keydown', (e) => {
     if (!active || e.altKey || e.ctrlKey || e.metaKey) return;

@@ -5,7 +5,7 @@ import { parseGame, renderGame } from '../src/pgn.js';
 
 test('inline moves get figurines and coloured glyphs', () => {
   const h = renderFragment('{{12.Nxf7!! Qh5?}}');
-  assert.match(h, /<use href="#rookmargin-dejavu-o-n"\/><\/svg><span class="sr">N<\/span><\/span>xf7<span class="g g-brilliant">!!/);
+  assert.match(h, /<use href="#rookmargin-cburnett-w-n"\/><\/svg><span class="sr">N<\/span><\/span>xf7<span class="g g-brilliant">!!/);
   assert.match(renderFragment('{{Nf3}}', { figurine: 'unicode' }), /♘/);
   assert.match(renderFragment('{{Nf3}}', { figurine: false }), /<span class="mv">Nf3<\/span>/);
   assert.match(h, /g-mistake/);
@@ -13,7 +13,7 @@ test('inline moves get figurines and coloured glyphs', () => {
 
 test('promotion and castling', () => {
   const h = renderFragment('{{e8=Q+ O-O-O}}');
-  assert.match(h, /e8=<span class="fig">.*rookmargin-dejavu-o-q/);
+  assert.match(h, /e8=<span class="fig">.*rookmargin-cburnett-w-q/);
   assert.match(h, /O-O-O/);
 });
 
@@ -213,14 +213,16 @@ test('pieces are vector: sprite emitted once, boards reference it', () => {
   const h = renderFragment('```fen\nstart\n```\n\n```fen\nstart\n```');
   assert.equal(h.match(/id="rookmargin-sprite"/g)?.length, 1);
   assert.doesNotMatch(h, /♟|♙/);
-  assert.match(h, /<use class="piece" href="#rookmargin-dejavu-s-k"/);
+  assert.match(h, /<use class="piece" href="#rookmargin-cburnett-b-k"/);
+  assert.match(h, /<use class="piece" href="#rookmargin-cburnett-w-k"/);
   assert.equal(renderFragment('plain *markdown*').includes('rookmargin-sprite'), false);
 });
 
 test('standalone renderBoard is self-contained (inline defs only for used pieces)', () => {
   const svg = renderBoard('4k3/8/8/8/8/8/8/4K3 w - - 0 1');
-  assert.match(svg, /<defs>.*rookmargin-dejavu-s-k/);
-  assert.doesNotMatch(svg, /rookmargin-dejavu-s-q/);
+  assert.match(svg, /<g id="rookmargin-cburnett-b-k">/);
+  assert.match(svg, /<g id="rookmargin-cburnett-w-k">/);
+  assert.doesNotMatch(svg, /rookmargin-cburnett-[wb]-q/);
 });
 
 test('PGN board headers override only the styling options they specify', () => {
